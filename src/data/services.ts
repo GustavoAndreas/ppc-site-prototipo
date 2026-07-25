@@ -2,33 +2,27 @@ import type { ServiceCategory } from "@/types/content";
 
 export const serviceCategories: ServiceCategory[] = [
   {
-    name: "Impressões",
-    description: "Materiais impressos para diferentes formatos e finalidades.",
-    demonstrative: true,
+    name: "Cópias e impressões",
+    description: "Cópias em preto e branco ou coloridas para diferentes necessidades.",
+  },
+  {
+    name: "Gráfica rápida",
+    description: "Cartões, folders, convites, cardápios e outros materiais gráficos.",
+  },
+  {
+    name: "Plotagem",
+    description: "Impressões em grandes formatos para projetos e apresentações.",
+  },
+  {
+    name: "Apostilas e encadernações",
+    description: "Materiais organizados para estudo, treinamento e consulta.",
   },
   {
     name: "Materiais promocionais",
-    description: "Peças para divulgar campanhas, ações e eventos.",
-    demonstrative: true,
-  },
-  {
-    name: "Encadernações",
-    description: "Soluções para organizar conteúdos e apresentações.",
-    demonstrative: true,
-  },
-  {
-    name: "Comunicação visual",
-    description: "Formatos de maior presença para ambientes e divulgação.",
-    demonstrative: true,
+    description: "Banners, cartazes e peças para ações, eventos e divulgação.",
   },
   {
     name: "Materiais corporativos",
-    description: "Peças de apoio à comunicação de empresas e equipes.",
-    demonstrative: true,
-  },
-  {
-    name: "Personalizados",
-    description: "Possibilidades adaptadas a diferentes ideias e projetos.",
-    demonstrative: true,
+    description: "Crachás, cartões e impressos para a rotina de empresas e profissionais.",
   },
 ];

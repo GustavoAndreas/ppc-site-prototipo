@@ -3,46 +3,37 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const steps = [
   {
-    title: "Escolha o produto",
-    description: "Comece pelo material que mais se aproxima do seu projeto.",
+    title: "Conte o que precisa",
+    description: "Escolha o produto ou serviço e descreva a sua ideia.",
   },
   {
-    title: "Organize os detalhes",
-    description: "Separe quantidade, medidas, material e acabamento desejados.",
+    title: "Envie os detalhes",
+    description: "Informe medidas, quantidade e se já possui a arte pronta.",
   },
   {
-    title: "Informe sobre a arte",
-    description: "Indique se já possui o arquivo pronto e o prazo desejado.",
-  },
-  {
-    title: "Revise a solicitação",
-    description: "Confira as informações antes do futuro envio pelo WhatsApp.",
+    title: "Receba o atendimento",
+    description: "Entre em contato pelos canais da PPC para dar continuidade.",
   },
 ];
 
 export function QuoteProcessSection() {
   return (
-    <section id="como-funciona" className="bg-[#0c2856] py-16 sm:py-20 lg:py-28">
+    <section id="como-funciona" className="bg-white py-16 sm:py-20">
       <Container>
         <SectionHeading
           eyebrow="Como funciona"
-          title="Prepare as informações do orçamento"
-          description="Uma sequência simples para tornar a solicitação mais organizada quando o canal oficial estiver configurado."
-          inverse
+          title="Do pedido ao atendimento em três passos"
         />
-        <ol className="mt-10 grid border-y border-[#38527a] sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+        <ol className="mt-10 grid gap-6 lg:grid-cols-3">
           {steps.map((step, index) => (
-            <li
-              key={step.title}
-              className="border-b border-[#38527a] py-8 sm:border-r sm:px-6 sm:last:border-r-0 lg:border-b-0 lg:px-7 first:pl-0"
-            >
-              <p className="text-sm font-bold text-[#7dd9e8]">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <h3 className="mt-8 text-xl font-bold text-white">{step.title}</h3>
-              <p className="mt-3 text-sm leading-6 text-[#b9c9df]">
-                {step.description}
-              </p>
+            <li key={step.title} className="flex gap-5 border-t border-[var(--color-line-strong)] pt-6">
+              <span className="text-sm font-black text-[var(--color-primary)]">
+                {index + 1}
+              </span>
+              <div>
+                <h3 className="text-lg font-bold text-[var(--color-ink)]">{step.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-[var(--color-muted)]">{step.description}</p>
+              </div>
             </li>
           ))}
         </ol>

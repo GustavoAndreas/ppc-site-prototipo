@@ -1,30 +1,55 @@
 import { Container } from "@/components/ui/Container";
+import { company, companyAddress } from "@/data/company";
+
+const footerNavigation = [
+  { label: "Serviços", href: "#servicos" },
+  { label: "Produtos", href: "#produtos" },
+  { label: "Orçamento", href: "#orcamento" },
+  { label: "Contato", href: "#contato" },
+];
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[#29446f] bg-[#0c2856] py-10 text-white">
-      <Container className="grid gap-8 sm:grid-cols-2 sm:items-end">
-        <div>
-          <a
-            href="#inicio"
-            className="inline-flex min-h-11 items-center text-xl font-black tracking-[-0.04em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7dd9e8]"
-          >
-            PPC
-          </a>
-          <p className="mt-2 max-w-md text-sm leading-6 text-[#d5dfed]">
-            Conceito de uma experiência digital mais clara para apresentar
-            soluções gráficas.
-          </p>
+    <footer className="bg-[var(--color-primary-dark)] py-12 text-white">
+      <Container>
+        <div className="grid gap-10 border-b border-[var(--color-dark-line)] pb-10 md:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <p className="text-xl font-black tracking-[-0.03em]">{company.name}</p>
+            <p className="mt-3 text-sm leading-6 text-[var(--color-on-dark-muted)]">
+              {company.segment} em Sorocaba.
+            </p>
+          </div>
+          <nav aria-label="Navegação do rodapé">
+            <p className="text-sm font-bold">Navegação</p>
+            <ul className="mt-3 space-y-2">
+              {footerNavigation.map((item) => (
+                <li key={item.href}>
+                  <a className="text-sm text-[var(--color-on-dark-muted)] hover:text-white" href={item.href}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div>
+            <p className="text-sm font-bold">Fale com a PPC</p>
+            <a className="mt-3 block text-sm text-[var(--color-on-dark-muted)] hover:text-white" href={company.phoneHref}>
+              {company.phone}
+            </a>
+            <a className="mt-2 block break-all text-sm text-[var(--color-on-dark-muted)] hover:text-white" href={`mailto:${company.email}`}>
+              {company.email}
+            </a>
+          </div>
+          <div>
+            <p className="text-sm font-bold">Endereço</p>
+            <address className="mt-3 text-sm not-italic leading-6 text-[var(--color-on-dark-muted)]">
+              {companyAddress}
+            </address>
+          </div>
         </div>
-        <div className="sm:text-right">
-          <p className="text-sm font-bold">Protótipo comercial não oficial</p>
-          <a
-            href="#inicio"
-            className="mt-3 inline-flex min-h-11 items-center text-sm text-[#b9c9df] underline decoration-[#55719a] underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7dd9e8]"
-          >
-            Voltar ao início
-          </a>
-        </div>
+        <p className="pt-6 text-sm text-[var(--color-on-dark-muted)]">
+          © PPC Copiadora
+        </p>
       </Container>
     </footer>
   );

@@ -2,9 +2,13 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PPC — conceito de uma nova experiência digital",
+  title: "PPC Copiadora | Gráfica rápida e plotagem em Sorocaba",
   description:
-    "Protótipo comercial não oficial para apresentar uma proposta de novo site para a Gráfica PPC.",
+    "Cópias, impressões, gráfica rápida, cartões, banners, apostilas e plotagens em Sorocaba. Conheça os serviços da PPC Copiadora.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function RootLayout({

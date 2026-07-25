@@ -15,14 +15,14 @@ export function SectionHeading({
     <div className="max-w-3xl">
       <p
         className={`mb-4 text-xs font-bold uppercase tracking-[0.16em] ${
-          inverse ? "text-[#7dd9e8]" : "text-[#155eef]"
+          inverse ? "text-[var(--color-accent-light)]" : "text-[var(--color-primary)]"
         }`}
       >
         {eyebrow}
       </p>
       <h2
         className={`text-3xl font-bold leading-tight tracking-[-0.025em] sm:text-4xl lg:text-[2.75rem] ${
-          inverse ? "text-white" : "text-[#151a22]"
+          inverse ? "text-white" : "text-[var(--color-ink)]"
         }`}
       >
         {title}
@@ -30,7 +30,7 @@ export function SectionHeading({
       {description ? (
         <p
           className={`mt-5 max-w-2xl text-base leading-7 sm:text-lg ${
-            inverse ? "text-[#d5dfed]" : "text-[#56606e]"
+            inverse ? "text-[var(--color-on-dark-muted)]" : "text-[var(--color-muted)]"
           }`}
         >
           {description}

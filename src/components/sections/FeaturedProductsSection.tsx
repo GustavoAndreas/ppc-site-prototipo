@@ -1,47 +1,45 @@
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { featuredProducts } from "@/data/products";
 
 export function FeaturedProductsSection() {
   return (
-    <section id="produtos" className="bg-[#f7f6f2] py-16 sm:py-20 lg:py-28">
+    <section id="produtos" className="bg-[var(--color-paper)] py-16 sm:py-20 lg:py-24">
       <Container>
         <SectionHeading
-          eyebrow="Seleção provisória"
-          title="Produtos em destaque"
-          description="Exemplos de como os produtos poderão ser encontrados e consultados no novo site."
+          eyebrow="Produtos"
+          title="Materiais para comunicar, apresentar e organizar"
+          description="Conheça algumas das soluções que você pode solicitar à PPC Copiadora."
         />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
-          {featuredProducts.map((product, index) => (
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+          {featuredProducts.map((product) => (
             <article
               key={product.name}
-              className="group border border-[#d8dce2] bg-white"
+              className="group overflow-hidden bg-white transition-transform duration-200 hover:-translate-y-1"
             >
-              <div className="relative aspect-[4/3] overflow-hidden border-b border-[#d8dce2] bg-[#e9edf2]" aria-hidden="true">
-                <div
-                  className={`absolute border border-[#151a22] ${
-                    index % 3 === 0
-                      ? "inset-[16%] bg-[#155eef]"
-                      : index % 3 === 1
-                        ? "bottom-[12%] left-[18%] right-[18%] top-[9%] bg-[#0c2856]"
-                        : "bottom-[15%] left-[10%] right-[24%] top-[15%] bg-white"
-                  }`}
+              <div className="relative aspect-[4/3] overflow-hidden bg-[var(--color-surface-muted)]">
+                <Image
+                  src={product.image}
+                  alt={product.imageAlt}
+                  fill
+                  loading="eager"
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-300 group-hover:scale-[1.025]"
                 />
-                <div className="absolute bottom-[10%] right-[8%] h-[36%] w-[32%] border border-[#151a22] bg-[#10a8c5]" />
-                <div className="absolute left-[8%] top-[8%] h-1 w-10 bg-[#151a22]" />
               </div>
-              <div className="p-6">
-                <h3 className="text-xl font-bold tracking-[-0.02em] text-[#151a22]">
+              <div className="border-x border-b border-[var(--color-line)] p-6">
+                <h3 className="text-xl font-bold tracking-[-0.02em] text-[var(--color-ink)]">
                   {product.name}
                 </h3>
-                <p className="mt-3 text-sm leading-6 text-[#56606e]">
+                <p className="mt-3 min-h-12 text-sm leading-6 text-[var(--color-muted)]">
                   {product.description}
                 </p>
                 <a
                   href="#orcamento"
-                  className="mt-6 inline-flex min-h-11 items-center text-sm font-bold text-[#155eef] underline decoration-[#a9c4ff] underline-offset-4 hover:text-[#0c2856] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#155eef]"
+                  className="mt-6 inline-flex min-h-11 items-center font-bold text-[var(--color-primary)] underline decoration-[var(--color-accent-light)] underline-offset-4 hover:text-[var(--color-primary-dark)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
                 >
-                  Preparar orçamento
+                  Pedir orçamento
                 </a>
               </div>
             </article>

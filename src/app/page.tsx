@@ -4,8 +4,8 @@ import { ContactSection } from "@/components/sections/ContactSection";
 import { FeaturedProductsSection } from "@/components/sections/FeaturedProductsSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { PortfolioPreviewSection } from "@/components/sections/PortfolioPreviewSection";
-import { QuoteCalloutSection } from "@/components/sections/QuoteCalloutSection";
 import { QuoteProcessSection } from "@/components/sections/QuoteProcessSection";
+import { QuoteSection } from "@/components/sections/QuoteSection";
 import { ServiceCategoriesSection } from "@/components/sections/ServiceCategoriesSection";
 
 export default function HomePage() {
@@ -18,7 +18,7 @@ export default function HomePage() {
         <FeaturedProductsSection />
         <QuoteProcessSection />
         <PortfolioPreviewSection />
-        <QuoteCalloutSection />
+        <QuoteSection />
         <ContactSection />
       </main>
       <SiteFooter />
