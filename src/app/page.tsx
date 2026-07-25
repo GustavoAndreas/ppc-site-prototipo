@@ -1,17 +1,27 @@
-export default function Home() {
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { ContactSection } from "@/components/sections/ContactSection";
+import { FeaturedProductsSection } from "@/components/sections/FeaturedProductsSection";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { PortfolioPreviewSection } from "@/components/sections/PortfolioPreviewSection";
+import { QuoteCalloutSection } from "@/components/sections/QuoteCalloutSection";
+import { QuoteProcessSection } from "@/components/sections/QuoteProcessSection";
+import { ServiceCategoriesSection } from "@/components/sections/ServiceCategoriesSection";
+
+export default function HomePage() {
   return (
-    <main className="flex min-h-screen items-center bg-slate-950 px-6 py-16 text-slate-50">
-      <div className="mx-auto w-full max-w-3xl">
-        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-cyan-300">
-          Protótipo comercial não oficial
-        </p>
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-          PPC — conceito de novo site
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-          A estrutura inicial do projeto está configurada e funcionando.
-        </p>
-      </div>
-    </main>
+    <>
+      <SiteHeader />
+      <main>
+        <HeroSection />
+        <ServiceCategoriesSection />
+        <FeaturedProductsSection />
+        <QuoteProcessSection />
+        <PortfolioPreviewSection />
+        <QuoteCalloutSection />
+        <ContactSection />
+      </main>
+      <SiteFooter />
+    </>
   );
 }
