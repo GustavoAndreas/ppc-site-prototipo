@@ -236,3 +236,11 @@ Uma etapa só deve ser considerada concluída quando:
 - Os principais botões funcionarem;
 - Não houver informações empresariais inventadas;
 - As pendências reais estiverem claramente identificadas.
+
+## Ambiente de execução
+
+- Utilizar Node.js 24 LTS;
+- Registrar a versão principal em `.nvmrc`;
+- Declarar a versão compatível no campo `engines` do `package.json`;
+- Não reduzir a versão do Node sem justificativa técnica;
+- Usar npm e manter o `package-lock.json` versionado.
