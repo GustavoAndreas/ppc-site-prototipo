@@ -11,8 +11,15 @@ const navigation = [
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-[#d8dce2] bg-[#f7f6f2]">
-      <Container className="flex min-h-20 items-center justify-between gap-6">
+    <>
+      <a
+        href="#conteudo"
+        className="fixed left-4 top-4 z-[100] -translate-y-24 bg-[#151a22] px-4 py-3 text-sm font-bold text-white transition-transform focus:translate-y-0 focus:outline-2 focus:outline-offset-2 focus:outline-[#10a8c5]"
+      >
+        Ir para o conteúdo
+      </a>
+      <header className="site-header border-b border-[#d8dce2] bg-[#f7f6f2]">
+        <Container className="flex min-h-20 items-center justify-between gap-6">
         <a
           href="#inicio"
           className="flex min-h-11 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#155eef]"
@@ -72,7 +79,8 @@ export function SiteHeader() {
             </nav>
           </div>
         </details>
-      </Container>
-    </header>
+        </Container>
+      </header>
+    </>
   );
 }

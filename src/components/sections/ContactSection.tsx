@@ -14,10 +14,6 @@ export function ContactSection() {
               Os dados oficiais de contato serão inseridos após a validação da
               proposta.
             </p>
-            <p className="mt-5 max-w-xl text-sm leading-6 text-[#56606e]">
-              Nenhum telefone, endereço, e-mail ou horário provisório é
-              apresentado neste conceito.
-            </p>
           </div>
         </div>
       </Container>

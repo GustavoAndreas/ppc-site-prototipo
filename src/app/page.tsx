@@ -12,7 +12,7 @@ export default function HomePage() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="conteudo" tabIndex={-1}>
         <HeroSection />
         <ServiceCategoriesSection />
         <FeaturedProductsSection />

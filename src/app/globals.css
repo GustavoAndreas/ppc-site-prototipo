@@ -50,3 +50,34 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+@media print {
+  @page {
+    margin: 12mm;
+    size: A4;
+  }
+
+  html {
+    scroll-padding-top: 0;
+  }
+
+  body {
+    background: white;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .site-header,
+  nextjs-portal {
+    display: none !important;
+  }
+
+  section,
+  footer {
+    break-inside: avoid;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
