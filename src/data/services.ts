@@ -8,8 +8,8 @@ export const serviceCategories: ServiceCategory[] = [
     examples: [
       "Cartões de visita",
       "Folders e panfletos",
-      "Convites e certificados",
-      "Cardápios",
+      "Convites",
+      "Certificados",
     ],
     image: "/images/generated/folder.webp",
     imageAlt: "Folder impresso em composição de estúdio",
@@ -17,12 +17,12 @@ export const serviceCategories: ServiceCategory[] = [
   {
     name: "Plotagem",
     description:
-      "Impressão em grandes formatos para projetos técnicos, comunicação visual e apresentações.",
+      "Impressões em grandes formatos para projetos técnicos, apresentações e comunicação visual.",
     examples: [
-      "Plantas e projetos técnicos",
-      "Cartazes e banners",
-      "Pôsteres",
+      "Plantas e projetos",
       "Pranchas",
+      "Cartazes",
+      "Banners",
     ],
     image: "/images/generated/portfolio-grandes-formatos.webp",
     imageAlt: "Plotagem e materiais impressos em grandes formatos",
@@ -30,12 +30,12 @@ export const serviceCategories: ServiceCategory[] = [
   {
     name: "Cópias e impressões",
     description:
-      "Impressões e cópias coloridas ou em preto e branco, em diferentes tamanhos e tipos de papel.",
+      "Documentos coloridos ou em preto e branco, em diferentes tamanhos e tipos de papel.",
     examples: [
-      "Documentos e formulários",
+      "Documentos",
       "Apresentações",
-      "Trabalhos escolares",
-      "Papéis especiais",
+      "Trabalhos",
+      "Formulários",
     ],
     image: "/images/generated/portfolio-materiais-promocionais.webp",
     imageAlt: "Conjunto de impressos em diferentes formatos e papéis",
@@ -43,12 +43,12 @@ export const serviceCategories: ServiceCategory[] = [
   {
     name: "Apostilas e encadernações",
     description:
-      "Organização, impressão e acabamento de materiais de estudo, treinamento e apresentação.",
+      "Impressão, organização e acabamento de materiais de estudo, apresentação e treinamento.",
     examples: [
-      "Apostilas e manuais",
+      "Apostilas",
       "Trabalhos acadêmicos",
+      "Manuais",
       "Encadernação espiral",
-      "Capas e acabamentos",
     ],
     image: "/images/generated/apostila.webp",
     imageAlt: "Apostila impressa com encadernação espiral",
@@ -58,9 +58,9 @@ export const serviceCategories: ServiceCategory[] = [
     description:
       "Materiais personalizados para divulgação, campanhas, eventos e identificação.",
     examples: [
-      "Adesivos e tags",
+      "Adesivos",
       "Crachás",
-      "Materiais para eventos",
+      "Tags",
       "Peças promocionais",
     ],
     image: "/images/generated/adesivos.webp",
@@ -69,11 +69,11 @@ export const serviceCategories: ServiceCategory[] = [
   {
     name: "Materiais corporativos",
     description:
-      "Materiais impressos e personalizados para a comunicação e organização da empresa.",
+      "Materiais impressos para comunicação, apresentação e organização empresarial.",
     examples: [
       "Papelaria empresarial",
-      "Pastas e cartões",
-      "Envelopes",
+      "Pastas",
+      "Cartões",
       "Materiais institucionais",
     ],
     image: "/images/generated/portfolio-materiais-corporativos.webp",

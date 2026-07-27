@@ -56,6 +56,12 @@ export function ContactSection() {
                   </address>
                 </dd>
               </div>
+              <div>
+                <dt className="text-xs font-bold uppercase tracking-[0.1em] text-[var(--color-muted)]">
+                  Horário de atendimento
+                </dt>
+                <dd className="mt-1 text-[var(--color-ink)]">[CONFIRMAR HORÁRIO]</dd>
+              </div>
             </dl>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

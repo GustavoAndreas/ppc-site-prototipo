@@ -25,7 +25,8 @@ export function SiteFooter() {
               className="object-contain"
             />
           </div>
-          <p className="mt-3 text-sm text-[var(--color-on-dark-muted)]">© PPC Copiadora</p>
+          <p className="mt-3 font-bold">PPC Copiadora</p>
+          <p className="mt-1 text-sm text-[var(--color-on-dark-muted)]">© PPC Copiadora</p>
         </div>
 
         <nav aria-label="Navegação do rodapé">

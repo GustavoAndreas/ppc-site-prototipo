@@ -8,7 +8,7 @@ type ServiceCardProps = {
 
 export function ServiceCard({ service }: ServiceCardProps) {
   return (
-    <article className="flex h-full flex-col overflow-hidden border border-[var(--color-line)] bg-white">
+    <article className="flex h-full flex-col overflow-hidden rounded-md border border-[var(--color-line)] bg-white">
       <div className="relative aspect-[16/7] overflow-hidden bg-[var(--color-surface-muted)]">
         <Image
           src={service.image}

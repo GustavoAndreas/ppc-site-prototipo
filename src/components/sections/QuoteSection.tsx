@@ -9,7 +9,7 @@ export function QuoteSection() {
         <SectionHeading
           eyebrow="Orçamento"
           title="Envie as informações do seu material"
-          description="Informe produto, quantidade, medidas, prazo e acabamento. A mensagem será organizada para você copiar ou enviar por e-mail."
+          description="Informe produto, quantidade, medidas, prazo e acabamento. A mensagem será organizada para facilitar o atendimento."
         />
         <div className="mt-10 lg:mt-12">
           <QuoteForm />

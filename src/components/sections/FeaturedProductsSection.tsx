@@ -17,14 +17,13 @@ export function FeaturedProductsSection() {
           {featuredProducts.map((product) => (
             <article
               key={product.name}
-              className="group flex h-full flex-col overflow-hidden border border-[var(--color-line)] bg-white"
+              className="group flex h-full flex-col overflow-hidden rounded-md border border-[var(--color-line)] bg-white"
             >
               <div className="relative aspect-[16/10] overflow-hidden bg-[var(--color-surface-muted)]">
                 <Image
                   src={product.image}
                   alt={product.imageAlt}
                   fill
-                  loading="eager"
                   sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 20vw"
                   className="object-cover transition-transform duration-300 group-hover:scale-[1.025]"
                 />

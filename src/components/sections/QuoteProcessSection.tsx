@@ -5,15 +5,18 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 const steps = [
   {
     title: "Conte o que precisa",
-    description: "Escolha o produto ou serviço e descreva a sua ideia.",
+    description:
+      "Escolha o produto ou serviço e descreva as informações básicas do material.",
   },
   {
     title: "Envie os detalhes",
-    description: "Informe medidas, quantidade e se já possui a arte pronta.",
+    description:
+      "Informe medidas, quantidade, acabamento, prazo e outras observações importantes.",
   },
   {
     title: "Receba o atendimento",
-    description: "Entre em contato pelos canais da PPC para dar continuidade.",
+    description:
+      "Envie a solicitação e fale com a equipe da PPC para confirmar as condições do pedido.",
   },
 ];
 
@@ -29,7 +32,7 @@ export function QuoteProcessSection() {
           {steps.map((step, index) => (
             <li key={step.title} className="flex gap-5 border-t border-[var(--color-line-strong)] pt-6">
               <span className="text-sm font-black text-[var(--color-primary)]">
-                {index + 1}
+                {String(index + 1).padStart(2, "0")}
               </span>
               <div>
                 <h3 className="text-lg font-bold text-[var(--color-ink)]">{step.title}</h3>

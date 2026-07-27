@@ -32,10 +32,10 @@ export function SiteHeader() {
         Ir para o conteúdo
       </a>
       <header className="site-header border-b border-[var(--color-line)] bg-white">
-        <Container className="flex min-h-20 items-center justify-between gap-5">
+        <Container className="flex min-h-18 items-center justify-between gap-5">
           <a
             href="#inicio"
-            className="relative block h-14 w-28 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)]"
+            className="relative block h-12 w-28 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)]"
             aria-label={`${company.name} — início`}
           >
             <Image

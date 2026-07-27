@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PPC Copiadora | Gráfica rápida e plotagem em Sorocaba",
+  title: "PPC Copiadora | Gráfica rápida, plotagem e impressão em Sorocaba",
   description:
-    "Cópias, impressões, gráfica rápida, cartões, banners, apostilas e plotagens em Sorocaba. Conheça os serviços da PPC Copiadora.",
+    "Gráfica rápida, plotagem, cópias, encadernações, materiais corporativos, promocionais e impressão UV em Sorocaba. Solicite seu orçamento.",
   robots: {
     index: false,
     follow: false,
