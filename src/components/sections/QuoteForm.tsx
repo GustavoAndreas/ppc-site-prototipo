@@ -1,7 +1,9 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import { company } from "@/data/company";
+import { featuredProducts } from "@/data/products";
+import { serviceCategories } from "@/data/services";
 
 type QuoteData = {
   name: string;
@@ -9,7 +11,7 @@ type QuoteData = {
   product: string;
   quantity: string;
   dimensions: string;
-  hasArtwork: string;
+  finish: string;
   desiredDate: string;
   notes: string;
 };
@@ -20,13 +22,21 @@ const initialData: QuoteData = {
   product: "",
   quantity: "",
   dimensions: "",
-  hasArtwork: "",
+  finish: "",
   desiredDate: "",
   notes: "",
 };
 
 const inputClassName =
   "mt-2 min-h-12 w-full border border-[var(--color-line-strong)] bg-white px-3 py-2 text-[var(--color-ink)] outline-none transition-colors placeholder:text-[#7a8490] focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-accent-light)]";
+
+const productOptions = Array.from(
+  new Set([
+    ...serviceCategories.map((service) => service.name),
+    ...featuredProducts.map((product) => product.name),
+    ...company.services,
+  ]),
+);
 
 export function QuoteForm() {
   const [formData, setFormData] = useState<QuoteData>(initialData);
@@ -37,6 +47,31 @@ export function QuoteForm() {
     const body = preparedMessage || "Olá, gostaria de solicitar um orçamento.";
     return `mailto:${company.email}?subject=${encodeURIComponent("Solicitação de orçamento")}&body=${encodeURIComponent(body)}`;
   }, [preparedMessage]);
+
+  useEffect(() => {
+    const storedSelection = window.sessionStorage.getItem("ppc-quote-selection");
+    const restoreSelectionTimer = storedSelection
+      ? window.setTimeout(() => {
+          setFormData((current) => ({ ...current, product: storedSelection }));
+        }, 0)
+      : undefined;
+
+    function selectQuoteItem(event: Event) {
+      const selection = (event as CustomEvent<string>).detail;
+      setFormData((current) => ({ ...current, product: selection }));
+      window.requestAnimationFrame(() => {
+        document.querySelector<HTMLSelectElement>("#quote-product")?.focus();
+      });
+    }
+
+    window.addEventListener("quote-item-selected", selectQuoteItem);
+    return () => {
+      if (restoreSelectionTimer !== undefined) {
+        window.clearTimeout(restoreSelectionTimer);
+      }
+      window.removeEventListener("quote-item-selected", selectQuoteItem);
+    };
+  }, []);
 
   function updateField(field: keyof QuoteData, value: string) {
     setFormData((current) => ({ ...current, [field]: value }));
@@ -53,7 +88,7 @@ export function QuoteForm() {
       `Produto ou serviço: ${formData.product}`,
       `Quantidade: ${formData.quantity}`,
       `Medidas: ${formData.dimensions || "Não informadas"}`,
-      `Possui arte pronta: ${formData.hasArtwork}`,
+      `Acabamento: ${formData.finish || "Não informado"}`,
       `Prazo desejado: ${formData.desiredDate || "Não informado"}`,
       `Observações: ${formData.notes || "Sem observações"}`,
     ].join("\n");
@@ -87,6 +122,7 @@ export function QuoteForm() {
           <label className="text-sm font-bold text-[var(--color-ink)]">
             Nome
             <input
+              id="quote-product"
               className={inputClassName}
               name="name"
               autoComplete="name"
@@ -117,9 +153,9 @@ export function QuoteForm() {
               onChange={(event) => updateField("product", event.target.value)}
             >
               <option value="">Selecione uma opção</option>
-              {company.services.map((service) => (
-                <option key={service} value={service}>
-                  {service}
+              {productOptions.map((option) => (
+                <option key={option} value={option}>
+                  {option}
                 </option>
               ))}
               <option value="Outro">Outro</option>
@@ -147,19 +183,14 @@ export function QuoteForm() {
             />
           </label>
           <label className="text-sm font-bold text-[var(--color-ink)]">
-            Possui arte pronta?
-            <select
+            Acabamento
+            <input
               className={inputClassName}
-              name="hasArtwork"
-              required
-              value={formData.hasArtwork}
-              onChange={(event) => updateField("hasArtwork", event.target.value)}
-            >
-              <option value="">Selecione</option>
-              <option value="Sim">Sim</option>
-              <option value="Não">Não</option>
-              <option value="Preciso verificar">Preciso verificar</option>
-            </select>
+              name="finish"
+              placeholder="Ex.: encadernação, dobra, recorte"
+              value={formData.finish}
+              onChange={(event) => updateField("finish", event.target.value)}
+            />
           </label>
           <label className="text-sm font-bold text-[var(--color-ink)]">
             Prazo desejado

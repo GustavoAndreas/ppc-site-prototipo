@@ -3,10 +3,10 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { FeaturedProductsSection } from "@/components/sections/FeaturedProductsSection";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { PortfolioPreviewSection } from "@/components/sections/PortfolioPreviewSection";
 import { QuoteProcessSection } from "@/components/sections/QuoteProcessSection";
 import { QuoteSection } from "@/components/sections/QuoteSection";
 import { ServiceCategoriesSection } from "@/components/sections/ServiceCategoriesSection";
+import { TechnologySection } from "@/components/sections/TechnologySection";
 
 export default function HomePage() {
   return (
@@ -15,9 +15,9 @@ export default function HomePage() {
       <main id="conteudo" tabIndex={-1}>
         <HeroSection />
         <ServiceCategoriesSection />
+        <TechnologySection />
         <FeaturedProductsSection />
         <QuoteProcessSection />
-        <PortfolioPreviewSection />
         <QuoteSection />
         <ContactSection />
       </main>

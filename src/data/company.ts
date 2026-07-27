@@ -28,3 +28,7 @@ export const company = {
 export const companyAddress = `${company.address.street}, ${company.address.district}, ${company.address.city} - ${company.address.state}`;
 
 export const companyMapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(companyAddress)}`;
+
+export const companyDirectionsHref = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(companyAddress)}`;
+
+export const companyMapsEmbedHref = `https://www.google.com/maps?q=${encodeURIComponent(companyAddress)}&output=embed`;

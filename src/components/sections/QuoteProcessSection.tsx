@@ -1,4 +1,5 @@
 import { Container } from "@/components/ui/Container";
+import { QuoteLink } from "@/components/ui/QuoteLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const steps = [
@@ -37,6 +38,9 @@ export function QuoteProcessSection() {
             </li>
           ))}
         </ol>
+        <QuoteLink selection="" variant="button" className="mt-8">
+          Preparar orçamento
+        </QuoteLink>
       </Container>
     </section>
   );

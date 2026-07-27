@@ -8,8 +8,8 @@ export function QuoteSection() {
       <Container>
         <SectionHeading
           eyebrow="Orçamento"
-          title="Conte o que você precisa"
-          description="Organize as informações do seu projeto e escolha como entrar em contato com a PPC."
+          title="Envie as informações do seu material"
+          description="Informe produto, quantidade, medidas, prazo e acabamento. A mensagem será organizada para você copiar ou enviar por e-mail."
         />
         <div className="mt-10 lg:mt-12">
           <QuoteForm />

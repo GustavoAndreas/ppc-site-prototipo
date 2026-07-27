@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
@@ -8,6 +9,7 @@ import { company } from "@/data/company";
 const navigation = [
   { label: "Início", href: "#inicio" },
   { label: "Serviços", href: "#servicos" },
+  { label: "Tecnologia", href: "#tecnologia" },
   { label: "Produtos", href: "#produtos" },
   { label: "Como funciona", href: "#como-funciona" },
   { label: "Orçamento", href: "#orcamento" },
@@ -29,22 +31,21 @@ export function SiteHeader() {
       >
         Ir para o conteúdo
       </a>
-      <header className="site-header border-b border-[var(--color-line)] bg-[var(--color-paper)]">
+      <header className="site-header border-b border-[var(--color-line)] bg-white">
         <Container className="flex min-h-20 items-center justify-between gap-5">
           <a
             href="#inicio"
-            className="flex min-h-11 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)]"
+            className="relative block h-14 w-28 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)]"
             aria-label={`${company.name} — início`}
           >
-            <span
-              className="grid size-10 place-items-center bg-[var(--color-primary-dark)] text-sm font-black tracking-[-0.04em] text-white"
-              aria-hidden="true"
-            >
-              PPC
-            </span>
-            <span className="text-sm font-bold text-[var(--color-ink)] sm:text-base">
-              PPC Copiadora
-            </span>
+            <Image
+              src="/images/brand/logo-ppc.png"
+              alt="PPC Copiadora"
+              fill
+              priority
+              sizes="112px"
+              className="object-contain"
+            />
           </a>
 
           <nav aria-label="Navegação principal" className="hidden xl:block">
@@ -85,11 +86,7 @@ export function SiteHeader() {
                     </li>
                   ))}
                 </ul>
-                <ButtonLink
-                  href="#orcamento"
-                  className="mt-3 w-full"
-                  onClick={closeMobileMenu}
-                >
+                <ButtonLink href="#orcamento" className="mt-3 w-full" onClick={closeMobileMenu}>
                   Solicitar orçamento
                 </ButtonLink>
               </nav>
