@@ -4,7 +4,7 @@ import type { ComponentPropsWithoutRef } from "react";
 
 type QuoteLinkProps = Omit<ComponentPropsWithoutRef<"a">, "href"> & {
   selection: string;
-  variant?: "text" | "button";
+  variant?: "text" | "button" | "light";
 };
 
 export function QuoteLink({
@@ -23,10 +23,13 @@ export function QuoteLink({
     );
   }
 
-  const variantClasses =
-    variant === "button"
-      ? "border border-[var(--color-primary)] bg-[var(--color-primary)] px-5 py-3 text-white hover:border-[var(--color-primary-dark)] hover:bg-[var(--color-primary-dark)]"
-      : "text-[var(--color-primary)] underline decoration-[var(--color-accent-light)] underline-offset-4 hover:text-[var(--color-primary-dark)]";
+  const variantClasses = {
+    text: "text-[var(--color-primary)] underline decoration-[var(--color-accent-light)] underline-offset-4 hover:text-[var(--color-primary-dark)]",
+    button:
+      "border border-[var(--color-primary)] bg-[var(--color-primary)] px-5 py-3 text-white hover:border-[var(--color-primary-dark)] hover:bg-[var(--color-primary-dark)]",
+    light:
+      "border border-white bg-white px-5 py-3 text-[var(--color-primary-dark)] hover:border-[var(--color-accent-soft)] hover:bg-[var(--color-accent-soft)]",
+  }[variant];
 
   return (
     <a

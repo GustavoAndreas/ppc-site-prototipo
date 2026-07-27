@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import { company } from "@/data/company";
 import { featuredProducts } from "@/data/products";
 import { serviceCategories } from "@/data/services";
+import { productionTechnology } from "@/data/technology";
 
 type QuoteData = {
   name: string;
@@ -35,6 +36,7 @@ const productOptions = Array.from(
     ...serviceCategories.map((service) => service.name),
     ...featuredProducts.map((product) => product.name),
     ...company.services,
+    productionTechnology.quoteSelection,
   ]),
 );
 
@@ -80,18 +82,19 @@ export function QuoteForm() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const message = [
+    const messageParts = [
       "Olá, PPC Copiadora! Gostaria de solicitar um orçamento.",
       "",
       `Nome: ${formData.name}`,
       `Telefone: ${formData.phone}`,
       `Produto ou serviço: ${formData.product}`,
       `Quantidade: ${formData.quantity}`,
-      `Medidas: ${formData.dimensions || "Não informadas"}`,
-      `Acabamento: ${formData.finish || "Não informado"}`,
-      `Prazo desejado: ${formData.desiredDate || "Não informado"}`,
-      `Observações: ${formData.notes || "Sem observações"}`,
-    ].join("\n");
+      formData.dimensions ? `Medidas: ${formData.dimensions}` : "",
+      formData.finish ? `Acabamento: ${formData.finish}` : "",
+      formData.desiredDate ? `Prazo desejado: ${formData.desiredDate}` : "",
+      formData.notes ? `Observações: ${formData.notes}` : "",
+    ];
+    const message = messageParts.filter(Boolean).join("\n");
 
     setPreparedMessage(message);
     setCopyStatus("Mensagem preparada. Revise e copie o texto abaixo.");
@@ -122,7 +125,6 @@ export function QuoteForm() {
           <label className="text-sm font-bold text-[var(--color-ink)]">
             Nome
             <input
-              id="quote-product"
               className={inputClassName}
               name="name"
               autoComplete="name"
@@ -146,6 +148,7 @@ export function QuoteForm() {
           <label className="text-sm font-bold text-[var(--color-ink)] sm:col-span-2">
             Produto ou serviço
             <select
+              id="quote-product"
               className={inputClassName}
               name="product"
               required
@@ -227,7 +230,7 @@ export function QuoteForm() {
         </p>
         <p className="sr-only" aria-live="polite">{copyStatus}</p>
         <textarea
-          className="mt-6 min-h-72 w-full resize-y border border-[var(--color-dark-line)] bg-[var(--color-dark-surface)] p-4 text-sm leading-6 text-white outline-none placeholder:text-[var(--color-on-dark-muted)] focus:border-[var(--color-accent-light)] focus:ring-2 focus:ring-[var(--color-accent-light)]"
+          className="mt-6 min-h-56 w-full resize-y border border-[var(--color-dark-line)] bg-[var(--color-dark-surface)] p-4 text-sm leading-6 text-white outline-none placeholder:text-[var(--color-on-dark-muted)] focus:border-[var(--color-accent-light)] focus:ring-2 focus:ring-[var(--color-accent-light)]"
           readOnly
           aria-label="Mensagem preparada para orçamento"
           value={preparedMessage}
