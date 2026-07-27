@@ -2,57 +2,38 @@ import type { FeaturedProduct } from "@/types/content";
 
 export const featuredProducts: FeaturedProduct[] = [
   {
-    name: "Cartões e papelaria",
-    description:
-      "Materiais para contatos, comunicação diária e apresentação da empresa.",
-    examples: ["Cartões de visita", "Envelopes", "Papel timbrado", "Pastas"],
+    name: "Cartão",
+    description: "Apresentação profissional em diferentes papéis e acabamentos.",
     image: "/images/generated/portfolio-materiais-corporativos.webp",
-    imageAlt: "Cartões, envelopes e papelaria em composição demonstrativa",
+    imageAlt: "Cartões de visita em composição demonstrativa",
     accent: "cyan",
   },
   {
-    name: "Folders e materiais promocionais",
-    description:
-      "Impressos para apresentar informações, divulgar atividades e apoiar eventos.",
-    examples: ["Folders", "Panfletos", "Convites", "Certificados"],
-    image: "/images/generated/folder.webp",
-    imageAlt: "Folder impresso aberto em composição demonstrativa",
+    name: "Banner",
+    description: "Comunicação visual em grande formato para ambientes e eventos.",
+    image: "/images/generated/banner.webp",
+    imageAlt: "Banner em composição demonstrativa",
     accent: "magenta",
   },
   {
-    name: "Apostilas, livros e manuais",
-    description:
-      "Materiais com várias páginas organizados para estudo, treinamento ou consulta.",
-    examples: ["Apostilas", "Livros", "Manuais", "Catálogos"],
+    name: "Apostila",
+    description: "Conteúdo impresso e encadernado para estudo, treinamento e consulta.",
     image: "/images/generated/apostila.webp",
     imageAlt: "Apostila azul com encadernação espiral",
     accent: "yellow",
   },
   {
-    name: "Banners, cartazes e grandes formatos",
-    description:
-      "Impressões ampliadas para projetos técnicos, apresentações e comunicação visual.",
-    examples: ["Banners", "Cartazes", "Pranchas", "Projetos"],
-    image: "/images/generated/portfolio-grandes-formatos.webp",
-    imageAlt: "Pranchas e materiais impressos em grandes formatos",
+    name: "Adesivo",
+    description: "Identificação, divulgação e personalização em diferentes formatos.",
+    image: "/images/generated/adesivos.webp",
+    imageAlt: "Adesivos personalizados recortados",
     accent: "black",
   },
   {
-    name: "Adesivos, tags e identificação",
-    description:
-      "Materiais personalizados para identificação, organização e divulgação.",
-    examples: ["Adesivos", "Etiquetas", "Tags", "Crachás"],
-    image: "/images/generated/adesivos.webp",
-    imageAlt: "Adesivos personalizados recortados",
+    name: "Crachá",
+    description: "Identificação personalizada para empresas, equipes e eventos.",
+    image: "/images/generated/cracha.webp",
+    imageAlt: "Crachá personalizado em composição demonstrativa",
     accent: "cyan",
-  },
-  {
-    name: "Papéis, acabamentos e personalizados",
-    description:
-      "Combinações definidas conforme o formato, a apresentação e o uso do material.",
-    examples: ["Tipos de papel", "Encadernação", "Formatos", "Personalizados"],
-    image: "/images/generated/portfolio-materiais-eventos.webp",
-    imageAlt: "Materiais impressos com diferentes papéis e formatos",
-    accent: "magenta",
   },
 ];

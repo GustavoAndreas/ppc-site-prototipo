@@ -31,10 +31,10 @@ export function SiteHeader() {
         Ir para o conteúdo
       </a>
       <header className="site-header border-b border-[var(--color-line)] bg-white">
-        <Container className="flex min-h-18 items-center justify-between gap-5">
+        <Container className="flex min-h-16 items-center justify-between gap-5">
           <a
             href="#inicio"
-            className="relative block h-12 w-28 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)]"
+            className="relative block h-11 w-28 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)]"
             aria-label={`${company.name} — início`}
           >
             <Image
@@ -62,9 +62,9 @@ export function SiteHeader() {
             </ul>
           </nav>
 
-          <ButtonLink href="#orcamento" className="hidden xl:inline-flex">
-            Solicitar orçamento
-          </ButtonLink>
+          <div className="hidden xl:block">
+            <ButtonLink href="#orcamento">Solicitar orçamento</ButtonLink>
+          </div>
 
           <details ref={mobileMenuRef} className="relative xl:hidden">
             <summary className="flex min-h-11 cursor-pointer list-none items-center border border-[var(--color-line-strong)] px-4 text-sm font-bold text-[var(--color-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] [&::-webkit-details-marker]:hidden">

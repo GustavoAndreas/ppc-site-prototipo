@@ -7,54 +7,35 @@ type ProductCardProps = {
 };
 
 const accentClasses = {
-  cyan: {
-    border: "border-t-[var(--color-cyan)]",
-    marker: "bg-[var(--color-cyan)]",
-  },
-  magenta: {
-    border: "border-t-[var(--color-magenta)]",
-    marker: "bg-[var(--color-magenta)]",
-  },
-  yellow: {
-    border: "border-t-[var(--color-yellow)]",
-    marker: "bg-[var(--color-yellow)]",
-  },
-  black: {
-    border: "border-t-[var(--color-black)]",
-    marker: "bg-[var(--color-black)]",
-  },
+  cyan: "bg-[var(--color-cyan)]",
+  magenta: "bg-[var(--color-magenta)]",
+  yellow: "bg-[var(--color-yellow)]",
+  black: "bg-[var(--color-black)]",
 } as const;
 
 export function ProductCard({ product }: ProductCardProps) {
   const accent = accentClasses[product.accent];
 
   return (
-    <article className={`group flex h-full flex-col overflow-hidden rounded-md border border-t-4 border-[var(--color-line)] bg-white ${accent.border}`}>
-      <div className="relative aspect-[16/9] overflow-hidden bg-[var(--color-gray)]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-[1.15rem] bg-white shadow-[0_8px_28px_rgba(16,43,80,0.08)]">
+      <div className="relative aspect-[5/4] overflow-hidden bg-[var(--color-gray)]">
         <Image
           src={product.image}
           alt={product.imageAlt}
           fill
-          sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 20vw"
           className="object-cover transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transition-none"
         />
       </div>
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-xl font-bold tracking-[-0.02em] text-[var(--color-ink)]">
+      <div className="relative flex flex-1 flex-col p-5 pt-6">
+        <span className={`absolute left-5 top-0 h-1 w-10 ${accent}`} aria-hidden="true" />
+        <h3 className="text-lg font-bold tracking-[-0.02em] text-[var(--color-ink)]">
           {product.name}
         </h3>
         <p className="mt-3 text-sm leading-6 text-[var(--color-muted)]">
           {product.description}
         </p>
-        <ul className="mt-5 grid gap-x-4 gap-y-2 text-sm text-[var(--color-ink)] sm:grid-cols-2">
-          {product.examples.map((example) => (
-            <li key={example} className="flex gap-2">
-              <span className={`mt-[0.6rem] h-px w-3 shrink-0 ${accent.marker}`} aria-hidden="true" />
-              <span>{example}</span>
-            </li>
-          ))}
-        </ul>
-        <QuoteLink selection={product.name} className="mt-6 w-fit">
+        <QuoteLink selection={product.name} className="mt-5 w-fit">
           Pedir orçamento
         </QuoteLink>
       </div>

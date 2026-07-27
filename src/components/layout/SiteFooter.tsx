@@ -13,16 +13,16 @@ const footerNavigation = [
 
 export function SiteFooter() {
   return (
-    <footer className="relative bg-[var(--color-black)] py-8 text-white">
+    <footer className="relative bg-[var(--color-black)] py-10 text-white">
       <div className="absolute inset-x-0 top-0 grid h-1 grid-cols-4" aria-hidden="true">
         <span className="bg-[var(--color-cyan)]" />
         <span className="bg-[var(--color-magenta)]" />
         <span className="bg-[var(--color-yellow)]" />
         <span className="bg-white" />
       </div>
-      <Container className="grid gap-7 sm:grid-cols-2 lg:grid-cols-[1.1fr_1fr_auto] lg:items-center">
+      <Container className="grid gap-7 sm:grid-cols-2 lg:grid-cols-[auto_1fr_auto] lg:items-center">
         <div>
-          <div className="relative h-16 w-32 overflow-hidden bg-white p-1">
+          <div className="relative h-12 w-28 overflow-hidden rounded-md bg-white p-1">
             <Image
               src="/images/brand/logo-ppc.png"
               alt="PPC Copiadora"
@@ -31,8 +31,7 @@ export function SiteFooter() {
               className="object-contain"
             />
           </div>
-          <p className="mt-3 font-bold">PPC Copiadora</p>
-          <p className="mt-1 text-sm text-[var(--color-on-dark-muted)]">© PPC Copiadora</p>
+          <p className="mt-3 text-sm text-[var(--color-on-dark-muted)]">© PPC Copiadora</p>
         </div>
 
         <nav aria-label="Navegação do rodapé">

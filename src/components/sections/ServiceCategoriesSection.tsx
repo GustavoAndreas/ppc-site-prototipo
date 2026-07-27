@@ -5,14 +5,15 @@ import { serviceCategories } from "@/data/services";
 
 export function ServiceCategoriesSection() {
   return (
-    <section id="servicos" className="bg-[var(--color-gray)] py-14 sm:py-16 lg:py-20">
+    <section id="servicos" className="bg-[var(--color-gray)] py-20 sm:py-24 lg:py-28">
       <Container>
         <SectionHeading
           eyebrow="Serviços"
           title="Serviços para diferentes tipos de projeto"
           description="Escolha a categoria mais próxima do material que precisa produzir e envie as informações para orçamento."
+          align="center"
         />
-        <div className="mt-9 grid gap-6 md:grid-cols-2 lg:mt-10">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 xl:grid-cols-4">
           {serviceCategories.map((service) => (
             <ServiceCard key={service.name} service={service} />
           ))}

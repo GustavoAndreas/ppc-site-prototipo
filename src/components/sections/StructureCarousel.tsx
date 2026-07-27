@@ -14,34 +14,30 @@ import type { CmykAccent } from "@/types/content";
 
 const slideThemes: Record<
   CmykAccent,
-  { surface: string; text: string; muted: string; detail: string; media: string }
+  { surface: string; text: string; muted: string; media: string }
 > = {
   black: {
     surface: "bg-[var(--color-black)]",
     text: "text-white",
     muted: "text-[var(--color-on-dark-muted)]",
-    detail: "border-[var(--color-cyan)]",
     media: "bg-[var(--color-navy)]",
   },
   yellow: {
     surface: "bg-[var(--color-yellow)]",
     text: "text-[var(--color-black)]",
     muted: "text-[#403900]",
-    detail: "border-[var(--color-black)]",
     media: "bg-[#f9df59]",
   },
   cyan: {
     surface: "bg-[var(--color-cyan-soft)]",
     text: "text-[var(--color-black)]",
     muted: "text-[#24444c]",
-    detail: "border-[var(--color-cyan)]",
     media: "bg-[#c8f0f8]",
   },
   magenta: {
     surface: "bg-[var(--color-magenta-dark)]",
     text: "text-white",
     muted: "text-[#f8d9e7]",
-    detail: "border-[var(--color-yellow)]",
     media: "bg-[#a91358]",
   },
 };
@@ -118,7 +114,7 @@ export function StructureCarousel() {
       </p>
 
       <div
-        className="overflow-hidden rounded-lg touch-pan-y"
+        className="relative overflow-hidden rounded-[1.75rem] shadow-[0_22px_55px_rgba(16,43,80,0.14)] touch-pan-y"
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
         onTouchStart={handleTouchStart}
@@ -141,58 +137,52 @@ export function StructureCarousel() {
                 aria-roledescription="slide"
                 aria-label={`${index + 1} de ${slideCount}`}
                 aria-hidden={!isCurrent}
-                className={`grid min-h-[32rem] w-full shrink-0 lg:grid-cols-12 ${theme.surface}`}
+                className={`grid min-h-[25rem] w-full shrink-0 lg:grid-cols-12 ${theme.surface}`}
               >
-                <div className="flex flex-col justify-center p-6 sm:p-10 lg:col-span-7 lg:p-12">
+                <div className="flex flex-col justify-center p-7 pb-16 sm:p-10 sm:pb-16 lg:col-span-5 lg:p-12 lg:pl-16">
                   <p className={`text-xs font-black uppercase tracking-[0.16em] ${theme.text}`}>
                     {slide.eyebrow}
                   </p>
-                  <h3 className={`mt-4 max-w-2xl text-3xl font-bold tracking-[-0.03em] sm:text-4xl ${theme.text}`}>
+                  <h3 className={`mt-3 max-w-xl text-3xl font-bold leading-tight tracking-[-0.035em] sm:text-4xl ${theme.text}`}>
                     {slide.title}
                   </h3>
-                  <p className={`mt-5 max-w-2xl text-base leading-7 ${theme.muted}`}>
+                  <p className={`mt-4 max-w-xl text-sm leading-6 sm:text-base ${theme.muted}`}>
                     {slide.description}
                   </p>
-                  <ul className="mt-7 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-                    {slide.details.map((detail) => (
-                      <li
-                        key={detail}
-                        className={`border-l-2 pl-4 text-sm font-semibold leading-6 ${theme.detail} ${theme.text}`}
-                      >
-                        {detail}
-                      </li>
-                    ))}
-                  </ul>
+                  {slide.technicalLine ? (
+                    <p className={`mt-4 max-w-xl text-xs font-semibold leading-5 ${theme.muted}`}>
+                      {slide.technicalLine}
+                    </p>
+                  ) : null}
                   <QuoteLink
                     selection={slide.quoteSelection}
                     variant={slide.accent === "yellow" || slide.accent === "cyan" ? "button" : "light"}
-                    className="mt-8 w-fit"
+                    className="mt-6 w-fit rounded-full px-6"
                     tabIndex={isCurrent ? 0 : -1}
                   >
                     {slide.quoteLabel}
                   </QuoteLink>
                 </div>
 
-                <div className={`relative min-h-64 lg:col-span-5 lg:min-h-full ${theme.media}`}>
+                <div className={`relative min-h-72 lg:col-span-7 lg:min-h-full ${theme.media}`}>
                   {slide.image ? (
                     <Image
                       src={slide.image}
                       alt={slide.imageAlt}
                       fill
-                      sizes="(max-width: 1023px) 100vw, 42vw"
+                      sizes="(max-width: 1023px) 100vw, 58vw"
                       className="object-cover"
                     />
                   ) : (
-                    <div className="grid h-full min-h-64 place-items-center p-8 text-center">
-                      <div className="max-w-xs">
+                    <div className="relative grid h-full min-h-72 place-items-center overflow-hidden p-8 text-center">
+                      <div className="absolute -right-12 -top-16 h-60 w-60 rounded-full border-[3rem] border-[var(--color-cyan)] opacity-70" aria-hidden="true" />
+                      <div className="absolute bottom-12 left-10 h-20 w-40 rotate-[-8deg] border-2 border-white/50" aria-hidden="true" />
+                      <div className="relative max-w-xs rounded-2xl bg-black/25 p-6 backdrop-blur-sm">
                         <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-cyan)]">
                           Epson SureColor V7000
                         </p>
                         <p className="mt-4 text-sm leading-6 text-white">
                           [SUBSTITUIR POR FOTO REAL DO EQUIPAMENTO]
-                        </p>
-                        <p className="mt-3 text-xs leading-5 text-[var(--color-on-dark-muted)]">
-                          Proporção recomendada: 4:3, mínimo de 1200 × 900 px.
                         </p>
                       </div>
                     </div>
@@ -202,9 +192,26 @@ export function StructureCarousel() {
             );
           })}
         </div>
+
+        <button
+          type="button"
+          onClick={() => showSlide(currentIndex - 1)}
+          aria-label="Mostrar slide anterior"
+          className="absolute left-3 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/70 bg-white/90 text-xl font-bold text-[var(--color-black)] shadow-md hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-magenta)] sm:left-5"
+        >
+          ←
+        </button>
+        <button
+          type="button"
+          onClick={() => showSlide(currentIndex + 1)}
+          aria-label="Mostrar próximo slide"
+          className="absolute right-3 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/70 bg-white/90 text-xl font-bold text-[var(--color-black)] shadow-md hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-magenta)] sm:right-5"
+        >
+          →
+        </button>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="mt-6 flex justify-center">
         <div className="flex gap-2" aria-label="Selecionar slide">
           {structureSlides.map((slide, index) => (
             <button
@@ -213,32 +220,13 @@ export function StructureCarousel() {
               onClick={() => showSlide(index)}
               aria-label={`Ir para o slide ${index + 1}: ${slide.title}`}
               aria-current={index === currentIndex ? "true" : undefined}
-              className={`h-3 w-10 border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-magenta)] ${
+              className={`h-2.5 rounded-full border transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-magenta)] ${
                 index === currentIndex
-                  ? "border-[var(--color-magenta)] bg-[var(--color-magenta)]"
-                  : "border-[var(--color-line-strong)] bg-white hover:border-[var(--color-cyan)]"
+                  ? "w-9 border-[var(--color-magenta)] bg-[var(--color-magenta)]"
+                  : "w-2.5 border-[var(--color-line-strong)] bg-white hover:border-[var(--color-cyan)]"
               }`}
             />
           ))}
-        </div>
-
-        <div className="flex gap-3">
-          <button
-            type="button"
-            onClick={() => showSlide(currentIndex - 1)}
-            aria-label="Mostrar slide anterior"
-            className="min-h-11 border border-[var(--color-black)] bg-white px-5 text-sm font-bold text-[var(--color-black)] hover:bg-[var(--color-gray)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-magenta)]"
-          >
-            Anterior
-          </button>
-          <button
-            type="button"
-            onClick={() => showSlide(currentIndex + 1)}
-            aria-label="Mostrar próximo slide"
-            className="min-h-11 border border-[var(--color-black)] bg-[var(--color-black)] px-5 text-sm font-bold text-white hover:border-[var(--color-magenta-dark)] hover:bg-[var(--color-magenta-dark)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-magenta)]"
-          >
-            Próximo
-          </button>
         </div>
       </div>
     </div>

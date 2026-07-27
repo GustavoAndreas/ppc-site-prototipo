@@ -12,7 +12,6 @@ export type ServiceCategory = {
 export type FeaturedProduct = {
   name: string;
   description: string;
-  examples: string[];
   image: string;
   imageAlt: string;
   accent: CmykAccent;
@@ -22,7 +21,7 @@ export type StructureSlide = {
   eyebrow: string;
   title: string;
   description: string;
-  details: string[];
+  technicalLine?: string;
   quoteLabel: string;
   quoteSelection: string;
   image: string | null;

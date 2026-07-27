@@ -10,9 +10,9 @@ import {
 
 export function ContactSection() {
   return (
-    <section id="contato" className="bg-white py-14 sm:py-16 lg:py-20">
+    <section id="contato" className="bg-white py-20 sm:py-24 lg:py-28">
       <Container>
-        <div className="relative grid overflow-hidden border border-[var(--color-line)] bg-white lg:grid-cols-12">
+        <div className="relative grid overflow-hidden rounded-[1.75rem] bg-white shadow-[0_20px_55px_rgba(16,43,80,0.12)] lg:grid-cols-12">
           <div className="absolute inset-x-0 top-0 grid h-1 grid-cols-4" aria-hidden="true">
             <span className="bg-[var(--color-cyan)]" />
             <span className="bg-[var(--color-magenta)]" />
@@ -62,12 +62,6 @@ export function ContactSection() {
                   </address>
                 </dd>
               </div>
-              <div>
-                <dt className="text-xs font-bold uppercase tracking-[0.1em] text-[var(--color-muted)]">
-                  Horário de atendimento
-                </dt>
-                <dd className="mt-1 text-[var(--color-ink)]">[CONFIRMAR HORÁRIO]</dd>
-              </div>
             </dl>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -86,13 +80,13 @@ export function ContactSection() {
             </div>
           </div>
 
-          <div className="min-h-[320px] bg-[var(--color-surface-muted)] lg:col-span-7">
+          <div className="min-h-[360px] bg-[var(--color-surface-muted)] lg:col-span-7">
             <iframe
               src={companyMapsEmbedHref}
               title="Localização da PPC Copiadora no Google Maps"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="h-full min-h-[320px] w-full border-0 lg:min-h-[370px]"
+              className="h-full min-h-[360px] w-full border-0 lg:min-h-[430px]"
               allowFullScreen
             />
           </div>

@@ -1,18 +1,18 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
-import { company, companyAddress } from "@/data/company";
 
 export function HeroSection() {
   return (
-    <section id="inicio" className="bg-[var(--color-paper)] py-10 sm:py-12 lg:py-8">
+    <section id="inicio" className="relative overflow-hidden bg-[var(--color-paper)] py-10 sm:py-12 lg:py-8">
+      <div className="absolute inset-y-0 right-0 hidden w-[42%] bg-white/60 lg:block" aria-hidden="true" />
       <Container>
-        <div className="grid items-center gap-8 lg:min-h-[440px] lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-7">
+        <div className="relative grid items-center gap-10 lg:min-h-[456px] lg:grid-cols-12 lg:gap-14">
+          <div className="relative z-20 lg:col-span-6">
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-primary)]">
               Gráfica rápida, plotagem e impressão em Sorocaba
             </p>
-            <h1 className="max-w-4xl text-[clamp(2.35rem,4.4vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.045em] text-[var(--color-ink)]">
+            <h1 className="max-w-3xl text-[clamp(2.45rem,4.5vw,3.8rem)] font-bold leading-[1.01] tracking-[-0.05em] text-[var(--color-ink)]">
               Impressões e materiais gráficos para empresas, estudos e eventos.
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-[var(--color-muted)] sm:text-lg">
@@ -20,32 +20,33 @@ export function HeroSection() {
               personalizados e impressão UV em Sorocaba.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="#orcamento">Solicitar orçamento</ButtonLink>
-              <ButtonLink href="#servicos" variant="secondary">
+              <ButtonLink href="#orcamento" className="rounded-full px-7">
+                Solicitar orçamento
+              </ButtonLink>
+              <ButtonLink href="#servicos" variant="secondary" className="rounded-full px-7">
                 Ver serviços
               </ButtonLink>
             </div>
-            <div className="mt-7 grid gap-3 border-t border-[var(--color-line)] pt-5 text-sm text-[var(--color-muted)] sm:grid-cols-3">
-              <a className="font-bold text-[var(--color-ink)] hover:text-[var(--color-primary)]" href={company.phoneHref}>
-                {company.phone}
-              </a>
-              <p>{companyAddress}</p>
-              <p>Atendimento em Sorocaba</p>
-            </div>
           </div>
 
-          <div className="relative lg:col-span-5">
-            <div className="relative aspect-[3/2] max-h-[390px] overflow-hidden bg-white">
+          <div className="relative mx-auto w-full max-w-2xl pb-5 lg:col-span-6 lg:pb-0">
+            <div
+              className="absolute -right-20 -top-10 h-72 w-72 rounded-full bg-[var(--color-yellow)] sm:h-80 sm:w-80"
+              aria-hidden="true"
+            />
+            <div className="absolute -left-5 top-12 h-20 w-20 rounded-2xl bg-[var(--color-cyan)]" aria-hidden="true" />
+            <div className="absolute -bottom-1 right-4 h-24 w-24 rotate-12 rounded-2xl bg-[var(--color-magenta)]" aria-hidden="true" />
+            <div className="relative z-10 ml-auto aspect-[4/3] w-[92%] overflow-hidden rounded-[2rem] bg-white shadow-[0_24px_60px_rgba(16,43,80,0.16)]">
               <Image
                 src="/images/generated/hero-materiais-graficos.webp"
                 alt="Cartões, folder, catálogo, adesivos, apostila e banner de mesa"
                 fill
                 priority
-                sizes="(max-width: 1023px) 100vw, 50vw"
+                sizes="(max-width: 1023px) 92vw, 48vw"
                 className="object-cover"
               />
             </div>
-            <div className="absolute -bottom-3 left-6 flex h-1 w-32" aria-hidden="true">
+            <div className="absolute bottom-0 left-0 z-20 flex h-2 w-40 overflow-hidden rounded-full" aria-hidden="true">
               <span className="flex-1 bg-[var(--color-cyan)]" />
               <span className="flex-1 bg-[var(--color-magenta)]" />
               <span className="flex-1 bg-[var(--color-yellow)]" />

@@ -25,28 +25,31 @@ const steps = [
 
 export function QuoteProcessSection() {
   return (
-    <section id="como-funciona" className="bg-white py-16 sm:py-20">
+    <section id="como-funciona" className="bg-white py-20 sm:py-24 lg:py-28">
       <Container>
         <SectionHeading
           eyebrow="Como funciona"
           title="Do pedido ao atendimento em três passos"
+          description="Organize as principais informações do material para facilitar o início do atendimento."
+          align="center"
         />
-        <ol className="mt-10 grid gap-6 lg:grid-cols-3">
+        <ol className="relative mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+          <span className="absolute left-[16.6%] right-[16.6%] top-8 hidden h-px bg-[var(--color-line)] md:block" aria-hidden="true" />
           {steps.map((step, index) => (
-            <li key={step.title} className="flex gap-5 border-t border-[var(--color-line-strong)] pt-6">
-              <span className={`text-2xl font-black ${step.color}`}>
+            <li key={step.title} className="relative text-center">
+              <span className={`relative z-10 mx-auto grid h-16 w-16 place-items-center rounded-full bg-white text-xl font-black shadow-[0_6px_24px_rgba(16,43,80,0.12)] ${step.color}`}>
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--color-ink)]">{step.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[var(--color-muted)]">{step.description}</p>
-              </div>
+              <h3 className="mt-5 text-lg font-bold text-[var(--color-ink)]">{step.title}</h3>
+              <p className="mx-auto mt-2 max-w-xs text-sm leading-6 text-[var(--color-muted)]">{step.description}</p>
             </li>
           ))}
         </ol>
-        <QuoteLink selection="" variant="button" className="mt-8">
-          Preparar orçamento
-        </QuoteLink>
+        <div className="mt-10 text-center">
+          <QuoteLink selection="" variant="button" className="rounded-full px-7">
+            Preparar orçamento
+          </QuoteLink>
+        </div>
       </Container>
     </section>
   );

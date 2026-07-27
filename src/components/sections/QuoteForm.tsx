@@ -29,7 +29,7 @@ const initialData: QuoteData = {
 };
 
 const inputClassName =
-  "mt-2 min-h-12 w-full border border-[var(--color-line-strong)] bg-white px-3 py-2 text-[var(--color-ink)] outline-none transition-colors placeholder:text-[#707780] focus:border-[var(--color-magenta)] focus:ring-2 focus:ring-[var(--color-cyan)]";
+  "mt-2 min-h-12 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-muted)] px-4 py-2 text-[var(--color-ink)] outline-none transition-colors placeholder:text-[#707780] focus:border-[var(--color-magenta)] focus:bg-white focus:ring-2 focus:ring-[var(--color-cyan)]";
 
 const productOptions = Array.from(
   new Set([
@@ -112,10 +112,10 @@ export function QuoteForm() {
   }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-12">
+    <div className="grid overflow-hidden rounded-[1.75rem] bg-white shadow-[0_20px_55px_rgba(16,43,80,0.1)] lg:grid-cols-12">
       <form
         onSubmit={handleSubmit}
-        className="bg-white p-5 sm:p-8 lg:col-span-7"
+        className="bg-white p-6 sm:p-9 lg:col-span-7 lg:p-12"
         aria-describedby="quote-form-description"
       >
         <p id="quote-form-description" className="text-sm leading-6 text-[var(--color-muted)]">
@@ -217,13 +217,13 @@ export function QuoteForm() {
         </div>
         <button
           type="submit"
-          className="mt-6 min-h-12 w-full bg-[var(--color-black)] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[var(--color-magenta-dark)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-cyan)] sm:w-auto"
+          className="mt-6 min-h-12 w-full rounded-full bg-[var(--color-black)] px-7 py-3 text-sm font-bold text-white transition-colors hover:bg-[var(--color-magenta-dark)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-cyan)] sm:w-auto"
         >
           Preparar mensagem
         </button>
       </form>
 
-      <div className="relative overflow-hidden bg-[var(--color-black)] p-5 pt-7 text-white sm:p-8 sm:pt-10 lg:col-span-5">
+      <div className="relative overflow-hidden bg-[#282a2e] p-6 pt-9 text-white sm:p-9 sm:pt-12 lg:col-span-5 lg:p-12">
         <div className="absolute inset-x-0 top-0 grid h-1 grid-cols-3" aria-hidden="true">
           <span className="bg-[var(--color-cyan)]" />
           <span className="bg-[var(--color-magenta)]" />
@@ -235,7 +235,7 @@ export function QuoteForm() {
         </p>
         <p className="sr-only" aria-live="polite">{copyStatus}</p>
         <textarea
-          className="mt-6 min-h-56 w-full resize-y border border-[var(--color-dark-line)] bg-[var(--color-dark-surface)] p-4 text-sm leading-6 text-white outline-none placeholder:text-[var(--color-on-dark-muted)] focus:border-[var(--color-cyan)] focus:ring-2 focus:ring-[var(--color-magenta)]"
+          className="mt-6 min-h-56 w-full resize-y rounded-xl border border-white/15 bg-white/7 p-4 text-sm leading-6 text-white outline-none placeholder:text-[var(--color-on-dark-muted)] focus:border-[var(--color-cyan)] focus:ring-2 focus:ring-[var(--color-magenta)]"
           readOnly
           aria-label="Mensagem preparada para orçamento"
           value={preparedMessage}
@@ -246,13 +246,13 @@ export function QuoteForm() {
             type="button"
             onClick={copyMessage}
             disabled={!preparedMessage}
-            className="min-h-12 border border-white bg-white px-5 py-3 text-sm font-bold text-[var(--color-primary-dark)] transition-colors enabled:hover:bg-[var(--color-accent-soft)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+            className="min-h-12 rounded-full border border-white bg-white px-5 py-3 text-sm font-bold text-[var(--color-primary-dark)] transition-colors enabled:hover:bg-[var(--color-accent-soft)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
           >
             Copiar mensagem
           </button>
           <a
             href={company.phoneHref}
-            className="inline-flex min-h-12 items-center justify-center border border-[var(--color-dark-line)] px-5 py-3 text-sm font-bold text-white hover:border-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+            className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/30 px-5 py-3 text-sm font-bold text-white hover:border-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
           >
             Ligar para {company.phone}
           </a>

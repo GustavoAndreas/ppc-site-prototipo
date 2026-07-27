@@ -4,12 +4,13 @@ import { StructureCarousel } from "@/components/sections/StructureCarousel";
 
 export function StructureSection() {
   return (
-    <section id="estrutura" className="bg-white py-14 sm:py-16 lg:py-20">
+    <section id="estrutura" className="bg-[var(--color-surface-muted)] py-20 sm:py-24 lg:py-28">
       <Container>
         <SectionHeading
           eyebrow="Estrutura"
           title="Estrutura e soluções"
           description="Conheça alguns equipamentos, processos e serviços disponíveis para diferentes tipos de produção."
+          align="center"
         />
         <div className="mt-10 lg:mt-12">
           <StructureCarousel />
