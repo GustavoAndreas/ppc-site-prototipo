@@ -12,7 +12,13 @@ export function ContactSection() {
   return (
     <section id="contato" className="bg-white py-14 sm:py-16 lg:py-20">
       <Container>
-        <div className="grid overflow-hidden border border-[var(--color-line)] lg:grid-cols-12">
+        <div className="relative grid overflow-hidden border border-[var(--color-line)] bg-white lg:grid-cols-12">
+          <div className="absolute inset-x-0 top-0 grid h-1 grid-cols-4" aria-hidden="true">
+            <span className="bg-[var(--color-cyan)]" />
+            <span className="bg-[var(--color-magenta)]" />
+            <span className="bg-[var(--color-yellow)]" />
+            <span className="bg-[var(--color-black)]" />
+          </div>
           <div className="p-6 sm:p-8 lg:col-span-5 lg:p-10">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-primary)]">
               Contato e localização

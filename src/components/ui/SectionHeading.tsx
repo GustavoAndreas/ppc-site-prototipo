@@ -15,7 +15,7 @@ export function SectionHeading({
     <div className="max-w-3xl">
       <p
         className={`mb-4 text-xs font-bold uppercase tracking-[0.16em] ${
-          inverse ? "text-[var(--color-accent-light)]" : "text-[var(--color-primary)]"
+          inverse ? "text-[var(--color-cyan)]" : "text-[var(--color-cyan-dark)]"
         }`}
       >
         {eyebrow}

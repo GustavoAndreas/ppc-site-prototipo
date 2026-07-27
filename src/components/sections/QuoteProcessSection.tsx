@@ -6,17 +6,20 @@ const steps = [
   {
     title: "Conte o que precisa",
     description:
-      "Escolha o produto ou serviço e descreva as informações básicas do material.",
+      "Escolha o produto ou serviço e descreva as informações básicas.",
+    color: "text-[var(--color-cyan-dark)]",
   },
   {
     title: "Envie os detalhes",
     description:
-      "Informe medidas, quantidade, acabamento, prazo e outras observações importantes.",
+      "Informe quantidade, medidas, acabamento, prazo e observações.",
+    color: "text-[var(--color-magenta)]",
   },
   {
     title: "Receba o atendimento",
     description:
-      "Envie a solicitação e fale com a equipe da PPC para confirmar as condições do pedido.",
+      "Envie a solicitação e fale com a equipe da PPC para confirmar o pedido.",
+    color: "text-[#806700]",
   },
 ];
 
@@ -31,7 +34,7 @@ export function QuoteProcessSection() {
         <ol className="mt-10 grid gap-6 lg:grid-cols-3">
           {steps.map((step, index) => (
             <li key={step.title} className="flex gap-5 border-t border-[var(--color-line-strong)] pt-6">
-              <span className="text-sm font-black text-[var(--color-primary)]">
+              <span className={`text-2xl font-black ${step.color}`}>
                 {String(index + 1).padStart(2, "0")}
               </span>
               <div>

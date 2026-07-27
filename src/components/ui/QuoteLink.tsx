@@ -24,11 +24,11 @@ export function QuoteLink({
   }
 
   const variantClasses = {
-    text: "text-[var(--color-primary)] underline decoration-[var(--color-accent-light)] underline-offset-4 hover:text-[var(--color-primary-dark)]",
+    text: "text-[var(--color-cyan-dark)] underline decoration-[var(--color-magenta)] underline-offset-4 hover:text-[var(--color-magenta-dark)]",
     button:
-      "border border-[var(--color-primary)] bg-[var(--color-primary)] px-5 py-3 text-white hover:border-[var(--color-primary-dark)] hover:bg-[var(--color-primary-dark)]",
+      "border border-[var(--color-black)] bg-[var(--color-black)] px-5 py-3 text-white hover:border-[var(--color-magenta-dark)] hover:bg-[var(--color-magenta-dark)]",
     light:
-      "border border-white bg-white px-5 py-3 text-[var(--color-primary-dark)] hover:border-[var(--color-accent-soft)] hover:bg-[var(--color-accent-soft)]",
+      "border border-white bg-white px-5 py-3 text-[var(--color-black)] hover:border-[var(--color-cyan-soft)] hover:bg-[var(--color-cyan-soft)]",
   }[variant];
 
   return (

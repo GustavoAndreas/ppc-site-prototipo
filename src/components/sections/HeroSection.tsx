@@ -17,8 +17,7 @@ export function HeroSection() {
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-[var(--color-muted)] sm:text-lg">
               Gráfica rápida, plotagem, cópias, encadernações, materiais
-              personalizados e impressão UV. Envie as informações do seu material
-              e solicite um orçamento.
+              personalizados e impressão UV em Sorocaba.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="#orcamento">Solicitar orçamento</ButtonLink>
@@ -46,7 +45,12 @@ export function HeroSection() {
                 className="object-cover"
               />
             </div>
-            <span className="absolute -bottom-3 left-6 h-1 w-24 bg-[var(--color-accent)]" aria-hidden="true" />
+            <div className="absolute -bottom-3 left-6 flex h-1 w-32" aria-hidden="true">
+              <span className="flex-1 bg-[var(--color-cyan)]" />
+              <span className="flex-1 bg-[var(--color-magenta)]" />
+              <span className="flex-1 bg-[var(--color-yellow)]" />
+              <span className="flex-1 bg-[var(--color-black)]" />
+            </div>
           </div>
         </div>
       </Container>

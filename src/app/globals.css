@@ -1,21 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --color-paper: #f7f6f2;
+  --color-paper: #f7f5ef;
   --color-surface: #ffffff;
-  --color-surface-muted: #edf1f5;
-  --color-ink: #151a22;
-  --color-muted: #56606e;
-  --color-line: #d8dce2;
-  --color-line-strong: #aeb5bf;
-  --color-primary: #155eef;
-  --color-primary-dark: #0c2856;
-  --color-dark-surface: #27456f;
-  --color-dark-line: #466286;
-  --color-accent: #10a8c5;
-  --color-accent-light: #7dd9e8;
-  --color-accent-soft: #dff6fa;
-  --color-on-dark-muted: #d5dfed;
+  --color-surface-muted: #f2f3f5;
+  --color-gray: #f2f3f5;
+  --color-ink: #171717;
+  --color-muted: #525861;
+  --color-line: #d9dce0;
+  --color-line-strong: #a8adb4;
+  --color-cyan: #00a7d8;
+  --color-cyan-dark: #006f90;
+  --color-cyan-soft: #e3f7fb;
+  --color-magenta: #d71970;
+  --color-magenta-dark: #8f0f49;
+  --color-yellow: #f4c500;
+  --color-black: #171717;
+  --color-navy: #102b50;
+  --color-primary: #006f90;
+  --color-primary-dark: #171717;
+  --color-dark-surface: #292929;
+  --color-dark-line: #555555;
+  --color-accent: #d71970;
+  --color-accent-light: #76d8ed;
+  --color-accent-soft: #e3f7fb;
+  --color-on-dark-muted: #d9dde2;
 }
 
 * {
@@ -46,8 +55,8 @@ a {
 }
 
 ::selection {
-  background: var(--color-accent-soft);
-  color: var(--color-primary-dark);
+  background: var(--color-yellow);
+  color: var(--color-black);
 }
 
 @media (prefers-reduced-motion: reduce) {

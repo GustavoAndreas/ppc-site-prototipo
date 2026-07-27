@@ -6,11 +6,11 @@ type ButtonLinkProps = ComponentPropsWithoutRef<"a"> & {
 
 const variants = {
   primary:
-    "border-[var(--color-primary)] bg-[var(--color-primary)] text-white hover:border-[var(--color-primary-dark)] hover:bg-[var(--color-primary-dark)]",
+    "border-[var(--color-black)] bg-[var(--color-black)] text-white hover:border-[var(--color-magenta-dark)] hover:bg-[var(--color-magenta-dark)]",
   secondary:
     "border-[var(--color-line-strong)] bg-transparent text-[var(--color-ink)] hover:border-[var(--color-ink)] hover:bg-white",
   light:
-    "border-white bg-white text-[var(--color-primary-dark)] hover:border-[var(--color-accent-soft)] hover:bg-[var(--color-accent-soft)]",
+    "border-white bg-white text-[var(--color-black)] hover:border-[var(--color-cyan-soft)] hover:bg-[var(--color-cyan-soft)]",
 };
 
 export function ButtonLink({
