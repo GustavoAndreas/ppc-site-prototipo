@@ -6,7 +6,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { QuoteProcessSection } from "@/components/sections/QuoteProcessSection";
 import { QuoteSection } from "@/components/sections/QuoteSection";
 import { ServiceCategoriesSection } from "@/components/sections/ServiceCategoriesSection";
-import { TechnologySection } from "@/components/sections/TechnologySection";
+import { StructureSection } from "@/components/sections/StructureSection";
 
 export default function HomePage() {
   return (
@@ -15,7 +15,7 @@ export default function HomePage() {
       <main id="conteudo" tabIndex={-1}>
         <HeroSection />
         <ServiceCategoriesSection />
-        <TechnologySection />
+        <StructureSection />
         <FeaturedProductsSection />
         <QuoteProcessSection />
         <QuoteSection />

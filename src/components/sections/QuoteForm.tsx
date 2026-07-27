@@ -4,7 +4,7 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import { company } from "@/data/company";
 import { featuredProducts } from "@/data/products";
 import { serviceCategories } from "@/data/services";
-import { productionTechnology } from "@/data/technology";
+import { structureSlides } from "@/data/structure";
 
 type QuoteData = {
   name: string;
@@ -29,14 +29,14 @@ const initialData: QuoteData = {
 };
 
 const inputClassName =
-  "mt-2 min-h-12 w-full border border-[var(--color-line-strong)] bg-white px-3 py-2 text-[var(--color-ink)] outline-none transition-colors placeholder:text-[#7a8490] focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-accent-light)]";
+  "mt-2 min-h-12 w-full border border-[var(--color-line-strong)] bg-white px-3 py-2 text-[var(--color-ink)] outline-none transition-colors placeholder:text-[#707780] focus:border-[var(--color-magenta)] focus:ring-2 focus:ring-[var(--color-cyan)]";
 
 const productOptions = Array.from(
   new Set([
     ...serviceCategories.map((service) => service.name),
     ...featuredProducts.map((product) => product.name),
     ...company.services,
-    productionTechnology.quoteSelection,
+    ...structureSlides.map((slide) => slide.quoteSelection),
   ]),
 );
 
@@ -217,20 +217,25 @@ export function QuoteForm() {
         </div>
         <button
           type="submit"
-          className="mt-6 min-h-12 w-full bg-[var(--color-primary)] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[var(--color-primary-dark)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] sm:w-auto"
+          className="mt-6 min-h-12 w-full bg-[var(--color-black)] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[var(--color-magenta-dark)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-cyan)] sm:w-auto"
         >
           Preparar mensagem
         </button>
       </form>
 
-      <div className="bg-[var(--color-primary-dark)] p-5 text-white sm:p-8 lg:col-span-5">
+      <div className="relative overflow-hidden bg-[var(--color-black)] p-5 pt-7 text-white sm:p-8 sm:pt-10 lg:col-span-5">
+        <div className="absolute inset-x-0 top-0 grid h-1 grid-cols-3" aria-hidden="true">
+          <span className="bg-[var(--color-cyan)]" />
+          <span className="bg-[var(--color-magenta)]" />
+          <span className="bg-[var(--color-yellow)]" />
+        </div>
         <h3 className="text-2xl font-bold tracking-[-0.02em]">Sua mensagem</h3>
         <p className="mt-3 text-sm leading-6 text-[var(--color-on-dark-muted)]">
           Depois de preparar, copie a mensagem ou use um dos canais de atendimento.
         </p>
         <p className="sr-only" aria-live="polite">{copyStatus}</p>
         <textarea
-          className="mt-6 min-h-56 w-full resize-y border border-[var(--color-dark-line)] bg-[var(--color-dark-surface)] p-4 text-sm leading-6 text-white outline-none placeholder:text-[var(--color-on-dark-muted)] focus:border-[var(--color-accent-light)] focus:ring-2 focus:ring-[var(--color-accent-light)]"
+          className="mt-6 min-h-56 w-full resize-y border border-[var(--color-dark-line)] bg-[var(--color-dark-surface)] p-4 text-sm leading-6 text-white outline-none placeholder:text-[var(--color-on-dark-muted)] focus:border-[var(--color-cyan)] focus:ring-2 focus:ring-[var(--color-magenta)]"
           readOnly
           aria-label="Mensagem preparada para orçamento"
           value={preparedMessage}

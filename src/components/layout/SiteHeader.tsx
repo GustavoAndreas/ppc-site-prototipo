@@ -7,9 +7,8 @@ import { Container } from "@/components/ui/Container";
 import { company } from "@/data/company";
 
 const navigation = [
-  { label: "Início", href: "#inicio" },
   { label: "Serviços", href: "#servicos" },
-  { label: "Tecnologia", href: "#tecnologia" },
+  { label: "Estrutura", href: "#estrutura" },
   { label: "Produtos", href: "#produtos" },
   { label: "Como funciona", href: "#como-funciona" },
   { label: "Orçamento", href: "#orcamento" },
@@ -54,7 +53,7 @@ export function SiteHeader() {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="inline-flex min-h-11 items-center px-3 text-sm font-semibold text-[var(--color-muted)] transition-colors hover:text-[var(--color-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
+                    className="inline-flex min-h-11 items-center border-b-2 border-transparent px-3 text-sm font-semibold text-[var(--color-muted)] transition-colors hover:border-[var(--color-magenta)] hover:text-[var(--color-black)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-cyan-dark)]"
                   >
                     {item.label}
                   </a>
