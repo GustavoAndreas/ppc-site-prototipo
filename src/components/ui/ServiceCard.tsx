@@ -6,10 +6,31 @@ type ServiceCardProps = {
   service: ServiceCategory;
 };
 
+const accentClasses = {
+  cyan: {
+    border: "border-t-[var(--color-cyan)]",
+    marker: "bg-[var(--color-cyan)]",
+  },
+  magenta: {
+    border: "border-t-[var(--color-magenta)]",
+    marker: "bg-[var(--color-magenta)]",
+  },
+  yellow: {
+    border: "border-t-[var(--color-yellow)]",
+    marker: "bg-[var(--color-yellow)]",
+  },
+  black: {
+    border: "border-t-[var(--color-black)]",
+    marker: "bg-[var(--color-black)]",
+  },
+} as const;
+
 export function ServiceCard({ service }: ServiceCardProps) {
+  const accent = accentClasses[service.accent];
+
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-md border border-[var(--color-line)] bg-white">
-      <div className="relative aspect-[16/7] overflow-hidden bg-[var(--color-surface-muted)]">
+    <article className={`flex h-full flex-col overflow-hidden rounded-md border border-t-4 border-[var(--color-line)] bg-white ${accent.border}`}>
+      <div className="relative aspect-[16/7] overflow-hidden bg-[var(--color-gray)]">
         <Image
           src={service.image}
           alt={service.imageAlt}
@@ -28,7 +49,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
         <ul className="mt-5 grid gap-x-4 gap-y-2 text-sm text-[var(--color-ink)] sm:grid-cols-2">
           {service.examples.map((example) => (
             <li key={example} className="flex gap-2">
-              <span className="mt-[0.6rem] h-px w-3 shrink-0 bg-[var(--color-accent)]" aria-hidden="true" />
+              <span className={`mt-[0.6rem] h-px w-3 shrink-0 ${accent.marker}`} aria-hidden="true" />
               <span>{example}</span>
             </li>
           ))}
